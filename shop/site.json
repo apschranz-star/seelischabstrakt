@@ -49,9 +49,13 @@
       "worksLayout": "single",
       "_worksLayout": "grid | single",
       "immersive": true,
-      "_immersive": "true: window light on the carpet, works laid down with a glare, marker lines, words arriving one by one. false: the page without them. The visitor can stop all motion with the switch in the yellow band.",
+      "_immersive": "true: window light on the carpet, works laid down with a glare, marker lines, words arriving one by one. false: the page without them. The visitor can stop all motion with the switch in the header.",
       "walkthrough": true,
-      "_walkthrough": "true: buttons that open the walk-through, one work per screen on the carpet (#rundgang)."
+      "_walkthrough": "true: buttons that open the walk-through, one work per screen on the carpet (#rundgang).",
+      "hideSections": [
+        "trust"
+      ],
+      "_hideSections": "prints, about, commission, contact, trust (the yellow band at the top), facts, filters, lang. Listed sections are not shown."
     },
     "patternSvg": "img/carpet-tile.jpg",
     "patternSize": "1100px 1100px",
