@@ -186,7 +186,7 @@ div[data-astryx-theme][data-theme] {
   html:not([data-motion='on']) .ticker {
     white-space: normal;
     text-align: center;
-    padding-inline: 16px 44px;
+    padding-inline: 16px;
     line-height: 1.5;
   }
   html:not([data-motion='on']) .ticker-track {
@@ -266,7 +266,9 @@ div[data-astryx-theme][data-theme] {
 @media (max-width: 860px) {
   .nav {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    /* equal side columns, so the logo stays in the middle however wide the
+       controls on the right are */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     padding: 8px 12px;
   }
   .nav > nav {
@@ -282,6 +284,7 @@ div[data-astryx-theme][data-theme] {
   }
   .nav-controls {
     justify-self: end;
+    gap: 4px;
   }
   .lang-seg {
     display: none;

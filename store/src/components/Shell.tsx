@@ -48,12 +48,11 @@ function PlayIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-/** The yellow band at the very top. It carries the trust line: certificate,
-    shipping, right of withdrawal, payment. Its end holds the switch that
-    stops everything on the page that moves by itself (lib/motion.tsx). */
+/** The yellow band at the very top, with the trust line: certificate,
+    shipping, right of withdrawal, payment. Off in site.json
+    (theme.layout.hideSections: trust); the studio desk can bring it back. */
 export function Ticker() {
   const {t, hidden, withdrawalDays} = useShop();
-  const {on, set} = useMotion();
   const text = t('trust', {d: withdrawalDays});
   if (hidden('trust') || !text) return null;
   return (
@@ -64,15 +63,6 @@ export function Ticker() {
             {text}
           </span>
         ))}
-      </div>
-      <div className="ticker-ctl">
-        <IconButton
-          label={on ? t('motion.pause') : t('motion.play')}
-          icon={<Icon icon={on ? PauseIcon : PlayIcon} />}
-          variant="ghost"
-          size="sm"
-          onClick={() => set(!on)}
-        />
       </div>
     </div>
   );
@@ -91,6 +81,7 @@ function Bars(props: SVGProps<SVGSVGElement>) {
 export function Header() {
   const {site, t, lang, setLang, hidden} = useShop();
   const {open, overlay} = useUi();
+  const motion = useMotion();
   const nav = useNav();
   const other: Lang = lang === 'en' ? 'de' : 'en';
   return (
@@ -119,23 +110,36 @@ export function Header() {
           ))}
         </ul>
       </nav>
-      {!hidden('lang') && (
-        <div className="nav-controls">
-          <div className="lang-seg">
-            <SegmentedControl label={t('lang.label')} value={lang} onChange={(v) => setLang(v as Lang)} size="sm">
-              <SegmentedControlItem value="en" label="EN" />
-              <SegmentedControlItem value="de" label="DE" />
-            </SegmentedControl>
-          </div>
-          <div className="lang-round">
-            {/* On a phone one round button shows the language in use; a tap
-                switches to the other one. */}
-            <Button label={`${t('lang.label')}: ${t('lang.' + other)}`} variant="primary" onClick={() => setLang(other)}>
-              {lang.toUpperCase()}
-            </Button>
-          </div>
+      <div className="nav-controls">
+        {/* Stops everything on the page that moves by itself (lib/motion.tsx,
+            WCAG 2.2.2). The same switch sits in the footer. */}
+        <div className="nav-motion">
+          <IconButton
+            label={motion.on ? t('motion.pause') : t('motion.play')}
+            icon={<Icon icon={motion.on ? PauseIcon : PlayIcon} />}
+            variant="ghost"
+            size="sm"
+            onClick={() => motion.set(!motion.on)}
+          />
         </div>
-      )}
+        {!hidden('lang') && (
+          <>
+            <div className="lang-seg">
+              <SegmentedControl label={t('lang.label')} value={lang} onChange={(v) => setLang(v as Lang)} size="sm">
+                <SegmentedControlItem value="en" label="EN" />
+                <SegmentedControlItem value="de" label="DE" />
+              </SegmentedControl>
+            </div>
+            <div className="lang-round">
+              {/* On a phone one round button shows the language in use; a tap
+                  switches to the other one. */}
+              <Button label={`${t('lang.label')}: ${t('lang.' + other)}`} variant="primary" onClick={() => setLang(other)}>
+                {lang.toUpperCase()}
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
     </header>
   );
 }

@@ -376,25 +376,15 @@ html[data-motion='on'] body[data-immersive='on'] .mosaic i img {
 }
 
 /* ---------- the switch that stops it all ---------- */
-.ticker {
-  position: relative;
+/* in the header, beside the language */
+.nav-motion {
+  display: inline-flex;
 }
-.ticker-ctl {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 6px 0 22px;
-  background: linear-gradient(90deg, rgba(242, 180, 41, 0), var(--accent) 32%);
-  /* a smaller control than elsewhere, so the band keeps its height; still a
-     target of 28 px (WCAG 2.5.8 asks for 24) */
-  --size-element-sm: 28px;
+.nav-motion button {
+  color: var(--mute);
 }
-.ticker-ctl button,
-.ticker-ctl a {
-  color: var(--frame);
+.nav-motion button:hover {
+  color: var(--mat);
 }
 .foot-motion {
   margin-left: auto;
@@ -423,7 +413,7 @@ html[data-motion='off'] .words .w {
 html[data-motion='off'] .ticker {
   white-space: normal;
   text-align: center;
-  padding-inline: 16px 44px;
+  padding-inline: 16px;
   line-height: 1.5;
 }
 html[data-motion='off'] .ticker-track {

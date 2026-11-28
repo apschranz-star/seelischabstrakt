@@ -1,9 +1,10 @@
-/* One switch for everything on the page that moves by itself: the ticker, the
-   light on the carpet, the dust in it, the floating works, the marker lines.
+/* One switch for everything on the page that moves by itself: the light on
+   the carpet, the dust in it, the floating works, the marker lines (and the
+   ticker, when the studio desk switches it on).
 
    WCAG 2.2.2 asks that anything moving for longer than five seconds beside
-   other content can be paused. The switch sits in the yellow band at the top
-   and in the footer. Without a choice of the visitor's own, the system
+   other content can be paused. The switch sits in the header, beside the
+   language, and in the footer. Without a choice of the visitor's own, the system
    setting decides (prefers-reduced-motion). A choice the visitor makes is kept
    in the browser under the key "sa-motion" and nowhere else; the privacy
    text names it.

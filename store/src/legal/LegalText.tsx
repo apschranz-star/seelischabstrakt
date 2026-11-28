@@ -830,9 +830,9 @@ function Access() {
       </Text>
       <Heading level={3}>Bewegung</Heading>
       <Text as="p">
-        Auf der Seite bewegt sich einiges von selbst: das gelbe Band oben, Licht und Staub auf dem Teppich, die
-        Bilder, die sich auf den Teppich legen und leicht schweben. Ein Schalter hält all das an, oben im gelben
-        Band und am Fuß jeder Seite; der Browser merkt sich die Wahl. Ist an deinem Gerät „Bewegung reduzieren“
+        Auf der Seite bewegt sich einiges von selbst: Licht und Staub auf dem Teppich und die Bilder, die sich
+        auf den Teppich legen und leicht schweben. Ein Schalter hält all das an, oben in der Kopfzeile neben der
+        Sprache und am Fuß jeder Seite; der Browser merkt sich die Wahl. Ist an deinem Gerät „Bewegung reduzieren“
         eingestellt, steht die Seite von Anfang an still. Nichts blinkt, und nichts geht von selbst weiter: Im
         Rundgang bestimmst du jeden Schritt, mit Wischen, den Pfeiltasten, Pos1 und Ende; Escape schließt ihn.
       </Text>
@@ -865,9 +865,9 @@ function Access() {
       </Text>
       <Heading level={3}>Motion</Heading>
       <Text as="p">
-        Some things on this page move by themselves: the yellow band at the top, light and dust on the carpet,
-        the pictures that settle onto the carpet and float a little. One switch stops all of it, in the yellow
-        band and at the foot of every page; the browser remembers the choice. If your device is set to "reduce
+        Some things on this page move by themselves: light and dust on the carpet, and the pictures that settle
+        onto the carpet and float a little. One switch stops all of it, in the header next to the language and at
+        the foot of every page; the browser remembers the choice. If your device is set to "reduce
         motion", the page is still from the start. Nothing flashes, and nothing moves on by itself: in the
         walk-through you take every step, by swiping, with the arrow keys, Home and End; Escape closes it.
       </Text>
